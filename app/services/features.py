@@ -40,11 +40,11 @@ async def compute_features(patient_id: str, db: AsyncIOMotorDatabase) -> Dict[st
     thirty_days_ago = now - timedelta(days=30)
     
     # Query dose logs for this patient
-    dose_logs_collection = db["dose_logs"]
+    doselogs_collection = db["doselogs"]
     
     # Get all logs for the patient in the last 30 days
-    logs_cursor = dose_logs_collection.find({
-        "patientId": patient_object_id,
+    logs_cursor = doselogs_collection.find({
+        "patientId": {"$in": [patient_object_id, patient_id]},
         "scheduledTime": {"$gte": thirty_days_ago}
     }).sort("scheduledTime", -1)
     
